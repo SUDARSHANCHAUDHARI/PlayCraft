@@ -34,7 +34,7 @@ def parse(text):
         if m:
             key, rest = m.group(1), m.group(2)
             if key == "LOCALE" or (key == "TITLE" and cur and cur.get("title") is not None):
-                cur = {"locale": rest.split()[0] if key == "LOCALE" and rest else None,
+                cur = {"locale": (rest.split() or [None])[0] if key == "LOCALE" else None,
                        "title": None, "short": None, "full": None}
                 blocks.append(cur)
                 field = None
