@@ -41,6 +41,9 @@ class Parse(unittest.TestCase):
         self.assertEqual([b["locale"] for b in blocks], ["th", "ja"])
         self.assertEqual([b["full"] for b in blocks], ["ค", "う"])
 
+    def test_blank_locale_is_default(self):
+        self.assertIsNone(cl.parse("LOCALE:   \nTITLE: a\n")[0]["locale"])
+
     def test_two_blocks_without_locale_lines(self):
         self.assertEqual(len(cl.parse(GOOD + "\n" + GOOD)), 2)
 
