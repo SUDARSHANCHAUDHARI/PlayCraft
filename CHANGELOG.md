@@ -19,6 +19,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `/playcraft:store-listing` verifies the listing with listing-verifier instead of counting
   characters itself
 
+### Fixed
+- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
+  treats every commit on `main` as a new version (#27)
+
 ## [1.0.0] — 2026-04-06
 
 ### Added
