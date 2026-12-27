@@ -33,13 +33,13 @@ listing copy format, release notes character limits, Data Safety section declara
 scale across 22+ apps, this was producing compliance gaps and inconsistent listing quality.
 
 PlayCraft encodes the full Play Store submission workflow into structured commands. Every listing
-goes through the same format, the same character limit enforcement, the same ASO scoring pass.
-The compliance declarations checklist runs before every release. No manual reconstruction, no
-missed fields.
+goes through the same format, the same character limit check, the same ASO scoring pass.
+The compliance declarations checklist is one command, to run before each release. No manual
+reconstruction, no missed fields.
 
 ## What It Does
 
-1. Generates Play Store titles, short descriptions, and full descriptions — character limits enforced
+1. Generates Play Store titles, short descriptions, and full descriptions — checked against the character limits
 2. Scores your ASO out of 30 and recommends keywords to add or remove
 3. Writes release notes in plain user language, under 500 characters
 4. Generates all required Play Console policy declarations — data safety, financial, AI content, families
@@ -72,7 +72,7 @@ When you install, Claude Code prompts you for your developer details once (name,
 ```
 /playcraft:store-listing
 ```
-Provide your app name, category, features, and target audience. Output includes title, short description, and full description with live character counts.
+Provide your app name, category, features, and target audience. Output includes title, short description, and full description with character counts. Claude does the counting, so a count close to a limit is approximate: confirm it in Play Console.
 
 **2. Audit your ASO**
 ```
@@ -85,6 +85,11 @@ Paste your current listing. Get a score out of 30, keyword recommendations, and 
 /playcraft:release-notes
 ```
 Paste your git log or describe your changes. Get polished, user-friendly release notes under 500 characters.
+
+**Before you upload a release**
+
+Run `/playcraft:declarations`, `/playcraft:aso-audit` and `/playcraft:release-notes`, check that
+`versionCode` was bumped, and finish closed testing if your account needs it.
 
 ## Commands
 
@@ -101,7 +106,7 @@ Paste your git log or describe your changes. Get polished, user-friendly release
 
 ```
 /playcraft:store-listing ──► listing-writer ──► title / short desc / full desc
-                          ├──► listing-verifier ─► exact counts + fixed rules (script) + judgment
+                          ├──► listing-verifier ─► counts + fixed rules + judgment
                           ├──► policy-checker ──► compliance review
                           └──► locale-agent × N (parallel) ──► listing-verifier on every locale
 
@@ -112,12 +117,13 @@ Paste your git log or describe your changes. Get polished, user-friendly release
 /playcraft:release-notes ─► locale-agent ─────► localized versions (if requested)
 ```
 
-- **listing-writer** — specialist copywriter enforcing all Play Store character limits
+- **listing-writer** — specialist copywriter writing to the Play Store character limits
 - **aso-agent** — keyword research, density analysis, and stuffing detection
 - **policy-checker** — pre-submission compliance review against 2025–2026 Play Store policies
 - **locale-agent** — localization for 14 locales, adapts idioms not just translates
-- **listing-verifier** — runs `scripts/check_listing.py` for exact character counts (code points) and
-  fixed rules (banned words, superlatives, CTA phrases, emoji in title, ALL CAPS), then judgment checks
+- **listing-verifier** — counts the characters and applies the fixed rules (banned words,
+  superlatives, CTA phrases, emoji in title, ALL CAPS), then judgment checks. Counts near a limit are
+  approximate; confirm them in Play Console
 
 ## Plugin Structure
 
@@ -130,11 +136,6 @@ PlayCraft/
 ├── agents/                      # aso-agent, listing-writer, policy-checker, locale-agent, listing-verifier
 ├── skills/                      # play-policy-2026, closed-testing, financial-declarations,
 │                                #   ai-content-declarations, developer-identity-th
-├── scripts/check_listing.py     # Deterministic listing checks (stdlib Python)
-├── tests/                       # python3 -I -m unittest discover -s tests
-├── hooks/
-│   ├── hooks.json               # Hook registration
-│   └── pre-release-check.sh     # One-line release-notes / ASO reminder before release builds
 ├── README.md
 ├── CHANGELOG.md
 ├── DOCUMENTATION.md
@@ -161,6 +162,13 @@ PlayCraft/
 ## Documentation
 
 For full details — all commands, agents, skills, compliance coverage, and architecture — see [DOCUMENTATION.md](DOCUMENTATION.md).
+
+## Contributing
+
+- Keep changes focused and follow the patterns already in the repo.
+- Treat the plugin manifests, skills and privacy wording as release-sensitive.
+- Never commit secrets, `.env` files, local config, signing material or generated output.
+- Stage files by explicit path.
 
 ## License
 

@@ -46,9 +46,10 @@ Use these values from plugin config throughout — never ask the user for them:
    - Closing CTA line (soft — no imperative ALL CAPS)
    - Count characters and confirm ≤ 4000 before outputting
 
-3. Spawn the listing-verifier agent on the listing. It counts characters with a script, so trust its
-   counts over your own. If any check fails, revise the listing and verify again before showing the
-   user.
+3. Spawn the listing-verifier agent on the listing. It recounts the characters and applies the
+   fixed rules, so use its result, not your draft counts. If any check fails, revise the listing and
+   verify again before showing the user. Counts made by Claude are approximate near a limit: when
+   the verifier marks one as approximate, tell the user to confirm it in Play Console.
 
 4. Output in this exact format:
 
