@@ -25,6 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   treats every commit on `main` as a new version (#27)
 - The release reminder hook prints one fixed JSON answer, so it is clear that it can only show a
   message and never decides on a command or changes it (#31)
+- Plugin directory validation: skill trigger wording moved into each `description`, the unread
+  `privacy_policy` key removed from `marketplace.json`, the hook's match patterns written out in
+  full, and the hook test passes the hook only `PATH`
 
 ## [1.0.0] — 2026-04-06
 

@@ -18,8 +18,7 @@
       "homepage": "https://github.com/SUDARSHANCHAUDHARI/PlayCraft",
       "repository": "https://github.com/SUDARSHANCHAUDHARI/PlayCraft",
       "license": "MIT",
-      "keywords": ["android", "google-play", "play-store", "aso", "publishing", "mobile"],
-      "privacy_policy": "https://sudarshanchaudhari.github.io/playcraft-claude-plugin-privacy-policy/"
+      "keywords": ["android", "google-play", "play-store", "aso", "publishing", "mobile"]
     }
   ]
 }

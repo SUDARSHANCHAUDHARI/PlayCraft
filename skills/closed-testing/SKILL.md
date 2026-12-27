@@ -1,7 +1,6 @@
 ---
 name: closed-testing
-description: Google Play closed testing requirements for new developer accounts (2024–2026)
-trigger: when setting up a new app, preparing for open testing, or when user asks about testing tracks
+description: Google Play closed testing requirements for new developer accounts (2024–2026). Use when setting up a new app, preparing for open testing, or when user asks about testing tracks.
 ---
 
 ## Closed testing requirement (new accounts)

@@ -1,7 +1,6 @@
 ---
 name: play-policy-2026
-description: Google Play Developer Policy key rules for 2025–2026 submissions
-trigger: when working on Play Store submissions, store listings, or app publishing
+description: Google Play Developer Policy key rules for 2025–2026 submissions. Use when working on Play Store submissions, store listings, or app publishing.
 ---
 
 ## Critical Play Store rules (2025–2026)
