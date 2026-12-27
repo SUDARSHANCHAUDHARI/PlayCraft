@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Plugin icon (`.claude-plugin/icon.png`) for the Claude plugin directory
 - `listing-verifier` agent — checks any listing block (any locale) with `scripts/check_listing.py`
   for exact character counts and fixed rules, then the checks that need judgment
 - `scripts/check_listing.py` and `tests/` — stdlib Python, 11 unit tests
