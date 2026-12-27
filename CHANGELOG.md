@@ -23,6 +23,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
   treats every commit on `main` as a new version (#27)
+- The release reminder hook prints one fixed JSON answer, so it is clear that it can only show a
+  message and never decides on a command or changes it (#31)
 
 ## [1.0.0] — 2026-04-06
 
