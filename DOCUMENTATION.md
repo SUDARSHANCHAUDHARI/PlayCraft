@@ -356,7 +356,7 @@ Script: `hooks/pre-release-check.sh`, registered in `hooks/hooks.json`. Fires be
 Prints one line:
 
 ```
-PlayCraft: before uploading, run /playcraft:release-notes and /playcraft:aso-audit.
+PlayCraft: before uploading, run /playcraft:declarations, /playcraft:aso-audit and /playcraft:release-notes, check versionCode was bumped, and finish closed testing if your account needs it.
 ```
 
 Listing and policy reminders only. Build checks (versionCode, keystore, signing) belong to the DroidForge plugin's pre-release hook. Always exits 0 — never blocks the command.
