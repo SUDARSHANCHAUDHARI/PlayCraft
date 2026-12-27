@@ -47,6 +47,13 @@ missed fields.
 
 ## Installation
 
+With Claude Code 2.1.275 or later, one line is enough:
+```bash
+/plugin install playcraft --marketplace SUDARSHANCHAUDHARI/PlayCraft
+```
+
+On an older version, use two steps.
+
 **Step 1 — Add the marketplace**
 ```bash
 /plugin marketplace add SUDARSHANCHAUDHARI/PlayCraft
