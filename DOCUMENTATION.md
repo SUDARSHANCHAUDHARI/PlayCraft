@@ -354,7 +354,7 @@ Developer identity verification for Thailand: individual account documents (Thai
 
 ## Configuration Reference
 
-Configuration is stored globally via Claude Code's plugin `userConfig` system. Values are substituted automatically into every command and agent prompt using `${user_config.KEY}` tokens.
+Configuration is stored globally via Claude Code's plugin `userConfig` system. Claude Code fills the values in wherever a command or agent refers to one of the keys below.
 
 | Key | Title | Description | Used in |
 |---|---|---|---|
@@ -491,7 +491,7 @@ PlayCraft/
 
 ### How commands, agents, and skills interact
 
-- **Commands** (`commands/*.md`) — define the user-facing workflow step by step. They read developer config from `${user_config.*}`, ask the user for app-specific inputs, and orchestrate which agents to spawn.
+- **Commands** (`commands/*.md`) — define the user-facing workflow step by step. They read your saved developer details (see [Configuration Reference](#configuration-reference)), ask the user for app-specific inputs, and orchestrate which agents to spawn.
 - **Agents** (`agents/*.md`) — specialized workers that handle a specific task (keyword research, copywriting, policy checking, localization). Spawned by commands via Claude's multi-agent system.
 - **Skills** (`skills/*/SKILL.md`) — reference knowledge loaded automatically when their description matches the request. They provide rules, data tables, and compliance guides (e.g. the full Play Store policy rules, Thailand identity verification steps) without requiring agents to carry that knowledge themselves.
 
