@@ -19,6 +19,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - `/playcraft:store-listing` verifies the listing with listing-verifier instead of counting
   characters itself
+- `listing-verifier` now counts characters and applies the fixed rules itself, without a script.
+  Counts near a limit are approximate; confirm them in Play Console
+
+### Removed
+- The release reminder hook, `scripts/check_listing.py`, `tests/` and the repo's own agent
+  instruction files, which the Claude plugin directory does not accept. The release steps the
+  reminder named are now in the README
 
 ### Fixed
 - Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code

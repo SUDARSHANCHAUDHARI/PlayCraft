@@ -16,12 +16,11 @@ This document covers everything needed to use PlayCraft effectively. See [README
    - [/playcraft:screenshots](#playcraftscreenshots)
 3. [Agents](#agents)
 4. [Skills](#skills)
-5. [Hooks](#hooks)
-6. [Configuration Reference](#configuration-reference)
-7. [ASO Guide](#aso-guide)
-8. [Policy Declarations Guide](#policy-declarations-guide)
-9. [Localization Guide](#localization-guide)
-10. [Plugin Architecture](#plugin-architecture)
+5. [Configuration Reference](#configuration-reference)
+6. [ASO Guide](#aso-guide)
+7. [Policy Declarations Guide](#policy-declarations-guide)
+8. [Localization Guide](#localization-guide)
+9. [Plugin Architecture](#plugin-architecture)
 
 ---
 
@@ -89,7 +88,7 @@ Generates a complete Google Play Store listing with all three required fields.
 - Title (max 30 characters)
 - Short description (max 80 characters)
 - Full description (max 4000 characters) with structured sections
-- Character counts for all three fields
+- Character counts for all three fields (counted by Claude: approximate near a limit, confirm in Play Console)
 - Optional policy check via policy-checker agent
 
 **Example output:**
@@ -288,7 +287,13 @@ Produces: primary keyword recommendation, secondary keyword list with volume/com
 
 Play Store copywriter specialist. Invoked by `/playcraft:aso-audit` when user requests a rewrite, and by `/playcraft:store-listing` for full listing generation.
 
-Enforces all character limits strictly. Structures full descriptions with hook, benefits (WHY USERS LOVE), use case (PERFECT FOR), permissions explanation, and closing CTA.
+Writes to the Play Store character limits. Structures full descriptions with hook, benefits (WHY USERS LOVE), use case (PERFECT FOR), permissions explanation, and closing CTA.
+
+### listing-verifier
+
+Checks listing blocks in any locale. Invoked by `/playcraft:store-listing`.
+
+Counts each field against its limit (title 30, short description 80, full description 4000), applies the fixed rules (banned words in English listings, superlative claims, call-to-action phrases, emoji in the title, ALL CAPS in the title or short description), then checks competitor names, claims, keyword stuffing and locale fidelity. Claude does the counting, so a count close to a limit is approximate: confirm it in Play Console.
 
 ### policy-checker
 
@@ -344,22 +349,6 @@ AI-generated content declaration guide (2025 requirement), Play Console navigati
 Developer identity verification for Thailand: individual account documents (Thai national ID), organization/D-U-N-S requirements, Thai bank account setup, W-8BEN tax form, VAT registration, common issues.
 
 **Trigger:** Play Console account setup or identity verification for Thailand-based developers.
-
----
-
-## Hooks
-
-### pre-release-check
-
-Script: `hooks/pre-release-check.sh`, registered in `hooks/hooks.json`. Fires before any Bash call containing `bundleRelease`, `assembleRelease` or `apksigner`.
-
-Prints one line:
-
-```
-PlayCraft: before uploading, run /playcraft:declarations, /playcraft:aso-audit and /playcraft:release-notes, check versionCode was bumped, and finish closed testing if your account needs it.
-```
-
-Listing and policy reminders only. Build checks (versionCode, keystore, signing) belong to the DroidForge plugin's pre-release hook. Always exits 0 — never blocks the command.
 
 ---
 
@@ -486,16 +475,14 @@ PlayCraft/
 │   ├── aso-agent.md             # Keyword research and density analysis
 │   ├── listing-writer.md        # Play Store copywriter
 │   ├── policy-checker.md        # Policy compliance review
-│   └── locale-agent.md          # Localization for 14 locales
+│   ├── locale-agent.md          # Localization for 14 locales
+│   └── listing-verifier.md      # Listing checks: counts, fixed rules, judgment
 ├── skills/
 │   ├── play-policy-2026/        # 2025–2026 Play Store rules
 │   ├── closed-testing/          # Closed testing requirements
 │   ├── financial-declarations/  # Financial features declaration guide
 │   ├── ai-content-declarations/ # AI content declaration guide
 │   └── developer-identity-th/  # Thailand identity verification guide
-├── hooks/
-│   ├── hooks.json               # Hook registration (auto-loaded by Claude Code)
-│   └── pre-release-check.sh     # One-line reminder before release builds
 ├── README.md                    # Quick overview
 ├── DOCUMENTATION.md             # This file — full reference
 ├── CHANGELOG.md                 # Version history
