@@ -1,5 +1,6 @@
 {
   "name": "playcraft",
+  "version": "1.0.6",
   "description": "Automate every Google Play Store publishing task — store listings, ASO, release notes, policy declarations, and screenshot copy. Built by an Android developer who has shipped 20+ apps.",
   "author": {
     "name": "SUDARSHANCHAUDHARI",
