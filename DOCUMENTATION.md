@@ -506,6 +506,6 @@ PlayCraft/
 
 - **Commands** (`commands/*.md`) — define the user-facing workflow step by step. They read developer config from `${user_config.*}`, ask the user for app-specific inputs, and orchestrate which agents to spawn.
 - **Agents** (`agents/*.md`) — specialized workers that handle a specific task (keyword research, copywriting, policy checking, localization). Spawned by commands via Claude's multi-agent system.
-- **Skills** (`skills/*/SKILL.md`) — reference knowledge loaded automatically when their trigger condition matches. They provide rules, data tables, and compliance guides (e.g. the full Play Store policy rules, Thailand identity verification steps) without requiring agents to carry that knowledge themselves.
+- **Skills** (`skills/*/SKILL.md`) — reference knowledge loaded automatically when their description matches the request. They provide rules, data tables, and compliance guides (e.g. the full Play Store policy rules, Thailand identity verification steps) without requiring agents to carry that knowledge themselves.
 
 This separation means each agent stays focused, the workflow logic (commands) is clean, and the knowledge base (skills) can be updated independently.

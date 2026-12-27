@@ -19,7 +19,7 @@ SILENT = ["ls", "./gradlew assembleDebug", "grep bundleRelease docs/", "echo apk
 
 
 def run(command, path=None):
-    env = dict(os.environ, PATH=path) if path else None
+    env = {"PATH": path or os.environ.get("PATH", os.defpath)}
     event = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})
     return subprocess.run([BASH, str(HOOK)], input=event, capture_output=True, text=True, env=env)
 

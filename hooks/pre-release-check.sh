@@ -9,16 +9,12 @@ input=$(cat)
 # so "grep bundleRelease docs/" or "echo apksigner" do not trigger it.
 if command -v jq >/dev/null; then
   cmd=$(jq -r '.tool_input.command // empty' <<<"$input") || exit 0
-  before='(^|[;&|(][[:space:]]*)'
+  grep -Eq '(^|[;&|(][[:space:]]*)([^[:space:];&|"]*/)?(gradlew?[[:space:]][^;&|]*(bundle|assemble)[A-Za-z0-9]*Release|(apksigner|jarsigner)([[:space:]]|$))' <<<"$cmd" || exit 0
 else
   # Without jq, match the raw JSON, where a command can also start right after a quote.
   cmd=$input
-  before='(^|[;&|("][[:space:]]*)'
+  grep -Eq '(^|[;&|("][[:space:]]*)([^[:space:];&|"]*/)?(gradlew?[[:space:]][^;&|]*(bundle|assemble)[A-Za-z0-9]*Release|(apksigner|jarsigner)([[:space:]]|$))' <<<"$cmd" || exit 0
 fi
-path='([^[:space:];&|"]*/)?'
-gradle='gradlew?[[:space:]][^;&|]*(bundle|assemble)[A-Za-z0-9]*Release'
-signer='(apksigner|jarsigner)([[:space:]]|$)'
-grep -Eq "$before$path($gradle|$signer)" <<<"$cmd" || exit 0
 
 # systemMessage is how a PreToolUse hook shows text to the user at exit 0.
 cat <<'JSON'

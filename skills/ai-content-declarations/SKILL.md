@@ -1,7 +1,6 @@
 ---
 name: ai-content-declarations
-description: How to declare AI-generated content on Google Play (2025–2026 requirement)
-trigger: when app uses AI to generate any text, images, audio, or video content
+description: How to declare AI-generated content on Google Play (2025–2026 requirement). Use when app uses AI to generate any text, images, audio, or video content.
 ---
 
 ## AI-generated content declaration

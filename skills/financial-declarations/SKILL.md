@@ -1,7 +1,6 @@
 ---
 name: financial-declarations
-description: How to complete financial features declarations on Google Play
-trigger: when app involves payments, financial data, banking, crypto, or subscriptions
+description: How to complete financial features declarations on Google Play. Use when app involves payments, financial data, banking, crypto, or subscriptions.
 ---
 
 ## Financial features declaration — step by step

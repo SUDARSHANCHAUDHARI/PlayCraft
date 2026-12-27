@@ -1,7 +1,6 @@
 ---
 name: developer-identity-th
-description: Developer identity verification for Thailand-based Google Play developers
-trigger: when setting up Play Console account or verifying developer identity
+description: Developer identity verification for Thailand-based Google Play developers. Use when setting up Play Console account or verifying developer identity.
 ---
 
 ## Developer identity verification — Thailand
