@@ -105,22 +105,24 @@ Run `/playcraft:declarations`, `/playcraft:aso-audit` and `/playcraft:release-no
 ## How It Works
 
 ```
-/playcraft:store-listing ──► listing-writer ──► title / short desc / full desc
+/playcraft:store-listing ─┬──► title / short desc / full desc
                           ├──► listing-verifier ─► counts + fixed rules + judgment
                           ├──► policy-checker ──► compliance review
                           └──► locale-agent × N (parallel) ──► listing-verifier on every locale
 
 /playcraft:aso-audit ─────► aso-agent ────────► keyword report + scored listing
+                          └──► listing-writer ──► rewritten sections (if requested)
 
 /playcraft:declarations ──► policy-checker ───► declarations checklist
 
 /playcraft:release-notes ─► locale-agent ─────► localized versions (if requested)
 ```
 
-- **listing-writer** — specialist copywriter writing to the Play Store character limits
+- **listing-writer** — rewrites the sections you pick after an ASO audit, within the Play Store
+  character limits
 - **aso-agent** — keyword research, density analysis, and stuffing detection
 - **policy-checker** — pre-submission compliance review against 2025–2026 Play Store policies
-- **locale-agent** — localization for 14 locales, adapts idioms not just translates
+- **locale-agent** — localization for 13 locales, adapts idioms not just translates
 - **listing-verifier** — counts the characters and applies the fixed rules (banned words,
   superlatives, CTA phrases, emoji in title, ALL CAPS), then judgment checks. Counts near a limit are
   approximate; confirm them in Play Console
@@ -146,7 +148,7 @@ PlayCraft/
 
 **Commands say config is missing** — Go to Claude Code Settings → Plugins → PlayCraft → Configure and fill in your developer details.
 
-**Character count exceeds limit** — The listing-writer agent will catch this. If it doesn't, ask: "Rewrite the title to be under 30 characters."
+**Character count exceeds limit** — The listing-verifier agent will catch this. If it doesn't, ask: "Rewrite the title to be under 30 characters."
 
 **Release notes over 500 characters** — Ask: "Trim the release notes to under 500 characters, keep the most user-visible changes."
 

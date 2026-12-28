@@ -285,7 +285,7 @@ Produces: primary keyword recommendation, secondary keyword list with volume/com
 
 ### listing-writer
 
-Play Store copywriter specialist. Invoked by `/playcraft:aso-audit` when user requests a rewrite, and by `/playcraft:store-listing` for full listing generation.
+Play Store copywriter specialist. Invoked by `/playcraft:aso-audit` when you ask for a rewrite. `/playcraft:store-listing` writes the listing itself.
 
 Writes to the Play Store character limits. Structures full descriptions with hook, benefits (WHY USERS LOVE), use case (PERFECT FOR), permissions explanation, and closing CTA.
 
@@ -308,7 +308,7 @@ Pre-submission policy compliance review. Invoked by `/playcraft:store-listing` (
 
 ### locale-agent
 
-Localizes listings for 14 supported locales. Invoked by `/playcraft:store-listing` and `/playcraft:release-notes` when target locales are configured.
+Localizes listings for 13 supported locales. Invoked by `/playcraft:store-listing` and `/playcraft:release-notes` when target locales are configured.
 
 Supported locales: en-US, th-TH, id-ID, ms-MY, zh-TW, zh-CN, ja-JP, ko-KR, de-DE, fr-FR, es-ES, pt-BR, ar.
 
@@ -475,7 +475,7 @@ PlayCraft/
 │   ├── aso-agent.md             # Keyword research and density analysis
 │   ├── listing-writer.md        # Play Store copywriter
 │   ├── policy-checker.md        # Policy compliance review
-│   ├── locale-agent.md          # Localization for 14 locales
+│   ├── locale-agent.md          # Localization for 13 locales
 │   └── listing-verifier.md      # Listing checks: counts, fixed rules, judgment
 ├── skills/
 │   ├── play-policy-2026/        # 2025–2026 Play Store rules
