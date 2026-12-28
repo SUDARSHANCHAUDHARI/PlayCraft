@@ -28,8 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   reminder named are now in the README
 
 ### Fixed
-- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
-  treats every commit on `main` as a new version (#27)
+- `plugin.json` has a `version` again, and it matches the GitHub release. Installed copies update when
+  that number goes up, so every release must raise it (#38)
 - The release reminder hook prints one fixed JSON answer, so it is clear that it can only show a
   message and never decides on a command or changes it (#31)
 - Plugin directory validation: skill trigger wording moved into each `description`, the unread
