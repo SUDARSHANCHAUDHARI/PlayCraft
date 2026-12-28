@@ -6,35 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [1.0.7] — 2026-12-28
+
+### Fixed
+- The README and `DOCUMENTATION.md` say which command uses `listing-writer`: `/playcraft:aso-audit`,
+  not `/playcraft:store-listing` (#41)
+- The locale count is 13, matching the list `locale-agent` supports (#41)
+
+## [1.0.1] to [1.0.6] — 2026-12-25 to 2026-12-28
 
 ### Added
 - Plugin icon for the Claude plugin directory
-- `listing-verifier` agent — checks any listing block (any locale) with `scripts/check_listing.py`
-  for exact character counts and fixed rules, then the checks that need judgment
-- `scripts/check_listing.py` and `tests/` — stdlib Python, 11 unit tests
+- `listing-verifier` agent — checks any listing block (any locale) for character counts and fixed
+  rules, then the checks that need judgment. Counts near a limit are approximate; confirm them in
+  Play Console
 - Per-locale fan-out in `/playcraft:store-listing` step 6: one locale-agent per locale in parallel,
   listing-verifier on every block, up to two retries for a failing locale
 
 ### Changed
 - `/playcraft:store-listing` verifies the listing with listing-verifier instead of counting
   characters itself
-- `listing-verifier` now counts characters and applies the fixed rules itself, without a script.
-  Counts near a limit are approximate; confirm them in Play Console
 
 ### Removed
-- The release reminder hook, `scripts/check_listing.py`, `tests/` and the repo's own agent
-  instruction files, which the Claude plugin directory does not accept. The release steps the
-  reminder named are now in the README
+- The release reminder hook and the repo's own agent instruction files, which the Claude plugin
+  directory does not accept. The release steps the reminder named are now in the README
 
 ### Fixed
 - `plugin.json` has a `version` again, and it matches the GitHub release. Installed copies update when
   that number goes up, so every release must raise it (#38)
-- The release reminder hook prints one fixed JSON answer, so it is clear that it can only show a
-  message and never decides on a command or changes it (#31)
-- Plugin directory validation: skill trigger wording moved into each `description`, the unread
-  `privacy_policy` key removed from `marketplace.json`, the hook's match patterns written out in
-  full, and the hook test passes the hook only `PATH`
+- Plugin directory validation: skill trigger wording moved into each `description`, and the unread
+  `privacy_policy` key removed from `marketplace.json`
 
 ## [1.0.0] — 2026-04-06
 
